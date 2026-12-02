@@ -1,13 +1,280 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>방수 견적 요청</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>백운코킹 - 코킹·실리콘·방수·개보수 전문</title>
+  <meta name="description" content="28년 현장 경험의 백운코킹. 창호 코킹, 커튼월 실리콘, 방수 공사, 개보수 공사, 아파트·상가 시공. 사진만 보내주시면 무료로 견적을 보내드립니다. ☎ 010-5415-3049">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="백운코킹 - 코킹·실리콘·방수·개보수 전문">
+  <meta property="og:description" content="28년 현장 노하우, 정품 자재, 깔끔한 마감. 온라인 무료 견적 요청 · ☎ 010-5415-3049">
+  <meta name="theme-color" content="#0f4c81">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f4c81'/%3E%3Cpath d='M16 6 5 15h3v10h6v-6h4v6h6V15h3z' fill='%23ffb703'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body style="font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;padding:24px">
-  <h1>방수 견적 요청</h1>
-  <p>견적 요청 페이지를 준비하고 있습니다.</p>
+<body>
+  <!-- 아이콘 모음 (외부 아이콘 라이브러리 대신 페이지에 내장) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="M12 3 2 11.5h3V21h5.5v-5.5h3V21H19v-9.5h3z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5.2 3.4 9.6 8 11 4.6-1.4 8-5.8 8-11V5zm-1.2 14.2-3.6-3.6 1.4-1.4 2.2 2.2 5-5 1.4 1.4z"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v5h4a1 1 0 0 1 1 1v11h-6v-4h-4v4zM7 6v2h2V6zm4 0v2h2V6zm-4 4v2h2v-2zm4 0v2h2v-2zm6 2v2h1v-2zm0 4v2h1v-2zM7 14v2h2v-2zm4 0v2h2v-2z"/></symbol>
+    <symbol id="i-thumb" viewBox="0 0 24 24"><path d="M2 10h4v11H2zm6 11V10l4.5-7.5a1.8 1.8 0 0 1 3.3 1.3L14.8 9H20a2 2 0 0 1 2 2.3l-1.3 8A2 2 0 0 1 18.7 21z"/></symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24"><path d="M12 2a9 9 0 0 0-9 9v6a3 3 0 0 0 3 3h2v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h2.9A2.5 2.5 0 0 1 16.5 22H13v1h3.5a3.5 3.5 0 0 0 3.5-3.4A3 3 0 0 0 21 17v-6a9 9 0 0 0-9-9"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M3 17.3V21h3.7L17.8 9.9l-3.7-3.7zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8 3.7 3.7z"/></symbol>
+    <symbol id="i-window" viewBox="0 0 24 24"><path d="M3 3h18v18H3zm2 2v6h6V5zm8 0v6h6V5zm-8 8v6h6v-6zm8 0v6h6v-6z"/></symbol>
+    <symbol id="i-tower" viewBox="0 0 24 24"><path d="M6 22V2h12v20h-4v-3h-4v3zm2-18v2h3V4zm5 0v2h3V4zM8 8v2h3V8zm5 0v2h3V8zm-5 4v2h3v-2zm5 0v2h3v-2zm-5 4v1h8v-1z"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.5S5 10.3 5 15a7 7 0 0 0 14 0c0-4.7-7-12.5-7-12.5m-3.5 12a3.5 3.5 0 0 0 3.5 3.5V20a5.5 5.5 0 0 1-5.5-5.5z"/></symbol>
+    <symbol id="i-tools" viewBox="0 0 24 24"><path d="M22.7 19.3 13.6 10.2A6 6 0 0 0 6 2.6l3.9 3.9-2.8 2.8L3.2 5.4a6 6 0 0 0 7.6 7.6l9.1 9.1a1 1 0 0 0 1.4 0l1.4-1.4a1 1 0 0 0 0-1.4"/></symbol>
+    <symbol id="i-apt" viewBox="0 0 24 24"><path d="M2 22V9l6-4v4l6-4v4l2-1V3h4v4l2-1v16zm4-9v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2zm-8 4v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2z"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M9 3 7.2 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10m0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6"/></symbol>
+  </svg>
+
+  <!-- 상단 메뉴 -->
+  <header>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="#top" class="logo"><svg class="icon"><use href="#i-house"/></svg> 백운코킹</a>
+      <div class="nav-right">
+        <a href="#contact" class="nav-cta">견적 요청</a>
+        <button class="nav-toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navLinks">☰</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about">회사소개</a></li>
+          <li><a href="#services">시공분야</a></li>
+          <li><a href="#contact">견적문의</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 히어로 -->
+    <section class="hero" id="about">
+      <span class="hero-badge">정직한 시공, 확실한 마감!</span>
+      <h1>28년의 현장 경험과 노하우로<br>건물의 가치를 높여드립니다</h1>
+      <p>아파트 · 상가 · 오피스텔 · 고층 빌딩 · 커튼월 · 리모델링 · 개보수 전문</p>
+      <a href="#contact" class="btn-accent"><svg class="icon"><use href="#i-pen"/></svg> 무료 견적 상담 신청하기</a>
+    </section>
+
+    <div class="section">
+      <!-- 특장점 -->
+      <div class="features">
+        <div class="card feature"><svg class="icon"><use href="#i-shield"/></svg><h3>28년 현장 노하우</h3><p>오랜 경험의 기술력으로 완벽한 시공을 약속합니다.</p></div>
+        <div class="card feature"><svg class="icon"><use href="#i-building"/></svg><h3>정품 자재 사용</h3><p>고품질 실리콘 및 방수 자재만을 엄선하여 사용합니다.</p></div>
+        <div class="card feature"><svg class="icon"><use href="#i-thumb"/></svg><h3>깔끔한 마감</h3><p>건물의 미관과 내구성까지 고려한 정교한 마감 처리.</p></div>
+        <div class="card feature"><svg class="icon"><use href="#i-headset"/></svg><h3>신속한 A/S</h3><p>시공 완료 후에도 책임지고 사후 관리를 진행합니다.</p></div>
+      </div>
+
+      <!-- 전화 상담 -->
+      <div class="call-banner">
+        <div>
+          <h2>상담 및 견적 문의</h2>
+          <p>언제든지 편하게 전화 주시면 친절히 안내해 드립니다!</p>
+        </div>
+        <a href="tel:010-5415-3049" class="call-number"><svg class="icon"><use href="#i-phone"/></svg> 010-5415-3049</a>
+      </div>
+    </div>
+
+    <!-- 시공 분야 -->
+    <section class="section" id="services" style="padding-top:20px">
+      <h2 class="section-title">주요 시공 분야</h2>
+      <div class="services">
+        <div class="card service"><svg class="icon"><use href="#i-window"/></svg><h4>창호 코킹</h4><p>창문 및 창호 틈새 실링 작업</p></div>
+        <div class="card service"><svg class="icon"><use href="#i-tower"/></svg><h4>커튼월 실리콘</h4><p>고층 빌딩 및 유리 커튼월 시공</p></div>
+        <div class="card service"><svg class="icon"><use href="#i-drop"/></svg><h4>방수 공사</h4><p>옥상 · 지하 · 욕실 방수 전문</p></div>
+        <div class="card service"><svg class="icon"><use href="#i-tools"/></svg><h4>개보수 공사</h4><p>균열 보수 및 누수 방지 공사</p></div>
+        <div class="card service"><svg class="icon"><use href="#i-apt"/></svg><h4>아파트 · 상가</h4><p>리모델링 및 신축 코킹 작업</p></div>
+      </div>
+    </section>
+
+    <!-- 견적 요청서 -->
+    <section class="section" id="contact" style="padding-top:20px">
+      <h2 class="section-title">빠른 온라인 견적 요청</h2>
+      <div class="card contact">
+        <p class="lead">현장 정보와 사진을 보내주시면 검토 후 <strong>이메일로 견적서(PDF)</strong>를 보내드립니다.</p>
+
+        <div id="notReady" class="notice" hidden>
+          온라인 접수를 준비하고 있습니다.<br>견적 문의는 <a href="tel:010-5415-3049"><strong>010-5415-3049</strong></a> 로 연락 주세요.
+        </div>
+
+        <form id="quoteForm" novalidate>
+          <ol class="steps" aria-label="진행 단계">
+            <li data-step="1" class="active">시공 정보</li>
+            <li data-step="2">현장 사진</li>
+            <li data-step="3">연락처</li>
+          </ol>
+          <div id="formAlert" class="form-alert" role="alert" hidden></div>
+
+          <!-- 1단계: 시공 정보 -->
+          <div class="step-panel" data-panel="1">
+            <div class="field">
+              <span class="label" id="lbl-work">시공 종류<span class="req">필수</span></span>
+              <div class="choices" data-name="workType" role="group" aria-labelledby="lbl-work">
+                <button type="button" data-value="CAULK_WINDOW">창호 코킹</button>
+                <button type="button" data-value="SILICONE_CURTAINWALL">커튼월 실리콘</button>
+                <button type="button" data-value="WATERPROOF">방수 공사</button>
+                <button type="button" data-value="RENOVATION">개보수 공사</button>
+                <button type="button" data-value="APT_COMMERCIAL">아파트 · 상가</button>
+                <button type="button" data-value="ETC">기타</button>
+              </div>
+              <p class="error" data-error="workType"></p>
+            </div>
+            <div class="field">
+              <span class="label" id="lbl-bld">건물 유형<span class="req">필수</span></span>
+              <div class="choices" data-name="buildingType" role="group" aria-labelledby="lbl-bld">
+                <button type="button" data-value="APT">아파트</button>
+                <button type="button" data-value="SHOP">상가</button>
+                <button type="button" data-value="OFFICETEL">오피스텔</button>
+                <button type="button" data-value="HIGHRISE">고층 빌딩</button>
+                <button type="button" data-value="HOUSE">주택(단독·빌라)</button>
+                <button type="button" data-value="FACTORY">공장·창고</button>
+                <button type="button" data-value="ETC">기타</button>
+              </div>
+              <p class="error" data-error="buildingType"></p>
+            </div>
+            <div class="field" id="leakField" hidden>
+              <span class="label" id="lbl-leak">누수 상태<span class="opt">선택</span></span>
+              <div class="choices" data-name="leakStatus" role="group" aria-labelledby="lbl-leak">
+                <button type="button" data-value="NOW">현재 누수</button>
+                <button type="button" data-value="PAST">과거 누수</button>
+                <button type="button" data-value="PREVENT">예방 목적</button>
+                <button type="button" data-value="UNKNOWN">모름</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="sido">시공 지역<span class="req">필수</span></label>
+              <div class="row">
+                <select id="sido" name="sido" aria-label="시도">
+                  <option value="">시·도 선택</option>
+                  <option>서울</option><option>경기</option><option>인천</option><option>강원</option>
+                  <option>충북</option><option>충남</option><option>대전</option><option>세종</option>
+                  <option>전북</option><option>전남</option><option>광주</option><option>경북</option>
+                  <option>경남</option><option>대구</option><option>울산</option><option>부산</option><option>제주</option>
+                </select>
+                <input type="text" id="sigungu" name="sigungu" maxlength="30" placeholder="시·군·구 (예: 안양시 동안구)" aria-label="시군구">
+              </div>
+              <p class="error" data-error="region"></p>
+            </div>
+            <div class="field">
+              <label for="addrDetail">상세 주소<span class="opt">선택</span></label>
+              <input type="text" id="addrDetail" name="addrDetail" maxlength="200" placeholder="현장 방문이 필요할 때 사용합니다">
+            </div>
+            <div class="field">
+              <span class="label" id="lbl-period">희망 시공 시기<span class="opt">선택</span></span>
+              <div class="choices" data-name="period" role="group" aria-labelledby="lbl-period">
+                <button type="button" data-value="M1">1개월 내</button>
+                <button type="button" data-value="M3">3개월 내</button>
+                <button type="button" data-value="UNDECIDED">미정</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="description">문의 내용<span class="opt">선택</span></label>
+              <textarea id="description" name="description" maxlength="1000" placeholder="시공 받으실 현장 상황을 적어주세요. (예: 베란다 창틀 실리콘이 갈라져 비가 샙니다)"></textarea>
+              <p class="hint"><span id="descCount">0</span> / 1000자</p>
+            </div>
+            <div class="nav-buttons">
+              <button type="button" class="btn btn-primary" data-next="2">다음</button>
+            </div>
+          </div>
+
+          <!-- 2단계: 현장 사진 -->
+          <div class="step-panel" data-panel="2" hidden>
+            <div class="field">
+              <span class="label">현장 사진<span class="opt">선택 · 최대 10장</span></span>
+              <label class="photo-pick" for="photoInput"><svg class="icon"><use href="#i-camera"/></svg> 사진 촬영 / 선택 (<span id="photoCount">0</span>/10)</label>
+              <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp,image/*" multiple class="sr-only">
+              <p class="hint">3장 이상 보내주시면 더 정확한 견적이 가능합니다. (전체 모습 · 문제 부위 가까이 · 실내 피해 부분)</p>
+              <p class="error" data-error="photos"></p>
+              <div class="photo-grid" id="photoGrid"></div>
+            </div>
+            <div class="nav-buttons">
+              <button type="button" class="btn btn-ghost" data-prev="1">이전</button>
+              <button type="button" class="btn btn-primary" data-next="3">다음</button>
+            </div>
+          </div>
+
+          <!-- 3단계: 연락처·동의 -->
+          <div class="step-panel" data-panel="3" hidden>
+            <div class="row">
+              <div class="field">
+                <label for="name">성함<span class="req">필수</span></label>
+                <input type="text" id="name" name="name" maxlength="30" autocomplete="name" placeholder="홍길동">
+                <p class="error" data-error="name"></p>
+              </div>
+              <div class="field">
+                <label for="orgName">업체명<span class="opt">선택</span></label>
+                <input type="text" id="orgName" name="orgName" maxlength="50" autocomplete="organization">
+              </div>
+            </div>
+            <div class="field">
+              <label for="phone">휴대폰<span class="req">필수</span></label>
+              <input type="tel" id="phone" name="phone" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="010-0000-0000">
+              <p class="error" data-error="phone"></p>
+            </div>
+            <div class="field">
+              <label for="email">이메일<span class="req">필수</span></label>
+              <input type="email" id="email" name="email" maxlength="100" autocomplete="email" placeholder="견적서를 받을 이메일">
+              <p class="error" data-error="email"></p>
+            </div>
+            <div class="field">
+              <label for="email2">이메일 확인<span class="req">필수</span></label>
+              <input type="email" id="email2" name="email2" maxlength="100" autocomplete="off" placeholder="이메일을 한 번 더 입력해 주세요">
+              <p class="error" data-error="email2"></p>
+            </div>
+            <div class="field">
+              <label class="consent"><input type="checkbox" id="agree"> <span>개인정보 수집·이용에 동의합니다. (성함·휴대폰·이메일·현장 주소, 견적 안내 목적, 상담 종료 후 1년 보관) <a href="privacy.html" target="_blank" rel="noopener">전문 보기</a></span></label>
+              <p class="error" data-error="agree"></p>
+            </div>
+            <!-- 스팸 방지용 숨김 입력칸: 사람에게는 보이지 않음 -->
+            <div class="hp-field" aria-hidden="true"><label>홈페이지<input type="text" id="hpWebsite" tabindex="-1" autocomplete="off"></label></div>
+            <div class="nav-buttons">
+              <button type="button" class="btn btn-ghost" data-prev="2">이전</button>
+              <button type="submit" class="btn btn-primary" id="submitBtn">견적 요청 보내기</button>
+            </div>
+            <p class="progress" id="progress" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <!-- 접수 완료 -->
+        <div id="doneBox" class="done" hidden>
+          <div class="check">✓</div>
+          <h3>견적 요청이 접수되었습니다</h3>
+          <div class="receipt" id="receiptNo"></div>
+          <p>입력하신 이메일(<span id="doneEmail"></span>)로 접수 확인 메일을 보냈습니다.</p>
+          <p>현장 정보를 검토한 뒤 <strong>이메일로 견적서(PDF)</strong>를 보내드립니다.</p>
+          <p id="photoWarn" hidden>일부 사진이 전송되지 않았습니다. 접수 확인 메일에 회신으로 사진을 보내주셔도 됩니다.</p>
+          <p>메일이 보이지 않으면 스팸함을 확인하시거나 <a href="tel:010-5415-3049"><strong>010-5415-3049</strong></a> 로 연락 주세요.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">백운코킹</div>
+        <p>대표 전화: <a href="tel:010-5415-3049">010-5415-3049</a></p>
+        <p>주소: 경기도 안양시 동안구 시민대로 401 (평촌동)</p>
+      </div>
+      <div>
+        <p class="footer-title">주요 업무 영역</p>
+        <p>창호 코킹 | 커튼월 실리콘 | 방수 공사 | 개보수 공사 | 아파트/상가 리모델링</p>
+      </div>
+    </div>
+    <div class="footer-links">
+      <span class="copyright">고객의 신뢰가 우리의 힘입니다! ⓒ 백운코킹. All Rights Reserved.</span>
+      <span><a href="privacy.html">개인정보처리방침</a> · <a href="#" id="adminLink" class="admin-link" rel="nofollow" hidden>관리자 전용</a></span>
+    </div>
+  </footer>
+
+  <!-- 모바일 하단 고정 바 -->
+  <div class="mobile-bar">
+    <a href="tel:010-5415-3049" class="call"><svg class="icon"><use href="#i-phone"/></svg> 전화하기</a>
+    <a href="#contact" class="quote"><svg class="icon"><use href="#i-pen"/></svg> 견적 요청</a>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="js/image-compress.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

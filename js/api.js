@@ -1,14 +1,17 @@
 /**
- * 접수 API 호출 (정적 페이지 → Apps Script doPost)
+ * 접수 API 호출 (홈페이지 → Apps Script doPost)
+ * P0b 에서 PC Chrome·카카오톡 인앱 동작 검증
  * - Content-Type 을 지정하지 않아 text/plain 단순 요청으로 전송 (CORS 사전 요청 회피)
  * - 응답 형식: { ok, data, error }
  */
 (function (global) {
   'use strict';
   function callApi(payload, timeoutMs) {
+    var cfg = global.BANGSU_CONFIG || {};
+    if (!cfg.API_URL) return Promise.reject({ code: 'E-NOTREADY', message: '온라인 접수 준비 중입니다.' });
     var ctrl = global.AbortController ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, timeoutMs || 90000) : null;
-    return fetch(global.BANGSU_CONFIG.API_URL, {
+    return fetch(cfg.API_URL, {
       method: 'POST',
       body: JSON.stringify(payload),
       redirect: 'follow',
