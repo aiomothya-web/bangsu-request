@@ -77,12 +77,13 @@
     <!-- 시공 분야 -->
     <section class="section" id="services" style="padding-top:20px">
       <h2 class="section-title">주요 시공 분야</h2>
+      <p class="section-sub" id="servicesHint" hidden>분야를 누르면 시공 사례를 볼 수 있습니다.</p>
       <div class="services">
-        <div class="card service"><svg class="icon"><use href="#i-window"/></svg><h4>창호 코킹</h4><p>창문 및 창호 틈새 실링 작업</p></div>
-        <div class="card service"><svg class="icon"><use href="#i-tower"/></svg><h4>커튼월 실리콘</h4><p>고층 빌딩 및 유리 커튼월 시공</p></div>
-        <div class="card service"><svg class="icon"><use href="#i-drop"/></svg><h4>방수 공사</h4><p>옥상 · 지하 · 욕실 방수 전문</p></div>
-        <div class="card service"><svg class="icon"><use href="#i-tools"/></svg><h4>개보수 공사</h4><p>균열 보수 및 누수 방지 공사</p></div>
-        <div class="card service"><svg class="icon"><use href="#i-apt"/></svg><h4>아파트 · 상가</h4><p>리모델링 및 신축 코킹 작업</p></div>
+        <button type="button" class="card service" data-type="CAULK_WINDOW"><svg class="icon"><use href="#i-window"/></svg><strong class="svc-title">창호 코킹</strong><span class="svc-desc">창문 및 창호 틈새 실링 작업</span><span class="case-count" hidden></span></button>
+        <button type="button" class="card service" data-type="SILICONE_CURTAINWALL"><svg class="icon"><use href="#i-tower"/></svg><strong class="svc-title">커튼월 실리콘</strong><span class="svc-desc">고층 빌딩 및 유리 커튼월 시공</span><span class="case-count" hidden></span></button>
+        <button type="button" class="card service" data-type="WATERPROOF"><svg class="icon"><use href="#i-drop"/></svg><strong class="svc-title">방수 공사</strong><span class="svc-desc">옥상 · 지하 · 욕실 방수 전문</span><span class="case-count" hidden></span></button>
+        <button type="button" class="card service" data-type="RENOVATION"><svg class="icon"><use href="#i-tools"/></svg><strong class="svc-title">개보수 공사</strong><span class="svc-desc">균열 보수 및 누수 방지 공사</span><span class="case-count" hidden></span></button>
+        <button type="button" class="card service" data-type="APT_COMMERCIAL"><svg class="icon"><use href="#i-apt"/></svg><strong class="svc-title">아파트 · 상가</strong><span class="svc-desc">리모델링 및 신축 코킹 작업</span><span class="case-count" hidden></span></button>
       </div>
     </section>
 
@@ -272,9 +273,17 @@
     <a href="#contact" class="quote"><svg class="icon"><use href="#i-pen"/></svg> 견적 요청</a>
   </div>
 
+  <div class="gal" id="gal" role="dialog" aria-modal="true" aria-labelledby="galTitle" hidden>
+    <div class="gal-panel">
+      <div class="gal-head"><h3 id="galTitle"></h3><button type="button" class="gal-close" id="galClose" aria-label="닫기">×</button></div>
+      <div class="gal-body" id="galBody"></div>
+    </div>
+  </div>
+  <div class="viewer" id="viewer" hidden><img id="viewerImg" alt=""><button type="button" class="gal-close" id="viewerClose" aria-label="닫기">×</button></div>
   <script src="config.js"></script>
   <script src="js/image-compress.js"></script>
   <script src="js/api.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/gallery.js"></script>
 </body>
 </html>
