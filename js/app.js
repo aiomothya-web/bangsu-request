@@ -29,7 +29,9 @@
   /* ---------- 관리자 전용 링크 (설정된 경우에만 표시) ---------- */
   if (cfg.ADMIN_URL) {
     var adminLink = $('#adminLink');
-    adminLink.href = cfg.ADMIN_URL;
+    // 카카오톡 안 브라우저는 Google 로그인이 유지되지 않으므로 기본 브라우저(크롬·Safari)로 연다
+    var inKakao = /KAKAOTALK/i.test(navigator.userAgent);
+    adminLink.href = inKakao ? 'kakaotalk://web/openExternal?url=' + encodeURIComponent(cfg.ADMIN_URL) : cfg.ADMIN_URL;
     adminLink.hidden = false;
   }
 
